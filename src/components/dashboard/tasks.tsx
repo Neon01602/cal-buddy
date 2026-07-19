@@ -31,24 +31,20 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 
+import { Priority, Task, TaskFilter } from "@/lib/types";
 import { Plus, Trash2 } from "lucide-react";
 import { Label } from "../ui/label";
 import { Textarea } from "../ui/textarea";
 
 interface TasksComponentProps {
   newTask: string;
-  addTask: (task: string, priority: "low" | "medium" | "high") => void;
-  newTaskPriority: "low" | "medium" | "high";
+  addTask: (task: string, priority: Priority) => void;
+  newTaskPriority: Priority;
   setNewTask: (task: string) => void;
-  setNewTaskPriority: (priority: "low" | "medium" | "high") => void;
-  taskFilter: "all" | "active" | "completed";
-  setTaskFilter: (filter: "all" | "active" | "completed") => void;
-  filteredTasks: {
-    id: string;
-    title: string;
-    priority: "low" | "medium" | "high";
-    completed: boolean;
-  }[];
+  setNewTaskPriority: (priority: Priority) => void;
+  taskFilter: TaskFilter;
+  setTaskFilter: (filter: TaskFilter) => void;
+  filteredTasks: Task[];
   toggleTaskCompletion: (id: string) => void;
   deleteTask: (id: string) => void;
 }
